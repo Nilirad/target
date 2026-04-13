@@ -1,0 +1,18 @@
+name: Relay Server Trigger Test
+
+on:
+  repository_dispatch:
+    types: [main_branch_updated]
+
+jobs:
+  test-dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Logging
+        run: |
+          echo "Event Type: ${{ github.event.action }}"
+          echo "Branch ID: ${{ github.event.client_payload.branch_id }}"
+          echo "New Commit Hash: ${{ github.event.client_payload.new_commit_hash }}"
+
+      - name: Report
+        run: echo "Test successfully completed."
